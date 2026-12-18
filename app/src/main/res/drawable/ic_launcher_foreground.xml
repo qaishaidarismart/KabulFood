@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- cloche dome -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,30 m-24,0 a24,20 0 1,1 48,0 z" />
+    <!-- cloche knob -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,22 m-4,0 a4,4 0 1,1 8,0 a4,4 0 1,1 -8,0" />
+    <!-- plate -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M24,58 h60 a4,4 0 0,1 0,8 h-60 a4,4 0 0,1 0,-8 z" />
+    <!-- steam -->
+    <path android:strokeColor="#FFE3D3" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M42,20 q3,-5 0,-10 M54,18 q3,-5 0,-10 M66,20 q3,-5 0,-10" />
+</vector>
