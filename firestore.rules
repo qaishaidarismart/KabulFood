@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Kabul Food — Firestore security rules.
+// Apply in Firebase Console → Firestore Database → Rules → Publish.
+//
+// - Anyone may READ restaurants and dishes (the public menu).
+// - Anyone may CREATE an order, only with status "new" and sane fields.
+// - A customer may GET a single order only by its unguessable code
+//   (document ID = KF-XXXXXXXX). Listing orders is admin-only, so
+//   customer names/phones/addresses are never publicly listable.
+// - Only the admin account qhvisionx@gmail.com may write the menu,
+//   list/update/delete orders.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'qhvisionx@gmail.com';
+    }
+
+    function isValidNewOrder() {
+      let d = request.resource.data;
+      return d.status == 'new'
+        && d.customerName is string && d.customerName.size() > 0 && d.customerName.size() < 100
+        && d.phone is string && d.phone.size() >= 10 && d.phone.size() < 20
+        && d.area is string && d.area.size() > 0 && d.area.size() < 60
+        && d.address is string && d.address.size() > 0 && d.address.size() < 300
+        && d.notes is string && d.notes.size() < 300
+        && d.items is list && d.items.size() > 0 && d.items.size() <= 50
+        && d.itemsText is string && d.itemsText.size() < 2000
+        && d.subtotal is int && d.subtotal >= 0
+        && d.deliveryFee is int && d.deliveryFee >= 0
+        && d.total is int && d.total == d.subtotal + d.deliveryFee
+        && d.createdAt is string;
+    }
+
+    match /restaurants/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /dishes/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /orders/{code} {
+      // Customer tracking: single get by unguessable code only.
+      allow get: if true;
+      // Listing all orders (names/phones) is admin-only.
+      allow list: if isAdmin();
+      allow create: if isValidNewOrder();
+      allow update, delete: if isAdmin();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
