@@ -47,7 +47,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/kabulfood-release.jks"
+            printf '%s' "$KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 --decode > "$RUNNER_TEMP/kabulfood-release.jks" && ls -l "$RUNNER_TEMP/kabulfood-release.jks"
             echo "has_signing=true" >> "$GITHUB_OUTPUT"
             echo "Signing secrets found: building signed RELEASE APK."
           else
