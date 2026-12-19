@@ -43,7 +43,7 @@ internal val SoftOrange = Color(0xFFFFEEE4)
 internal val Green = Color(0xFF1E7D46)
 internal val Red = Color(0xFFC62828)
 
-internal const val APP_VERSION = "2.0.0"
+internal const val APP_VERSION = "2.1.0"
 internal val AREAS = listOf("شهرنو", "وزیر اکبرخان", "کارته سه")
 
 class MainActivity : ComponentActivity() {
