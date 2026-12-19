@@ -69,7 +69,7 @@ private fun AdminLogin(notify: (String) -> Unit, onLoggedIn: (FirebaseApi.AuthSe
 
     fun finish(s: FirebaseApi.AuthSession) {
         if (s.email != FirebaseConfig.ADMIN_EMAIL) {
-            error = "این حساب ادمین نیست. فقط ${FirebaseConfig.ADMIN_EMAIL} اجازه دارد."
+            error = "این حساب ادمین نیست. فقط qh-admin اجازه دارد."
             return
         }
         AdminSessionStore.save(ctx, s)
@@ -97,9 +97,9 @@ private fun AdminLogin(notify: (String) -> Unit, onLoggedIn: (FirebaseApi.AuthSe
                         fontWeight = FontWeight.Bold, fontSize = 18.sp
                     )
                     OutlinedTextField(
-                        value = FirebaseConfig.ADMIN_EMAIL, onValueChange = {},
+                        value = "qh-admin", onValueChange = {},
                         readOnly = true, singleLine = true,
-                        label = { Text("ایمیل ادمین") }, modifier = Modifier.fillMaxWidth()
+                        label = { Text("نام ادمین") }, modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
                         value = password, onValueChange = { password = it },
