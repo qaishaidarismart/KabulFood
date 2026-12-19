@@ -43,7 +43,7 @@ internal val SoftOrange = Color(0xFFFFEEE4)
 internal val Green = Color(0xFF1E7D46)
 internal val Red = Color(0xFFC62828)
 
-internal const val APP_VERSION = "2.1.0"
+internal const val APP_VERSION = "2.2.0"
 internal val AREAS = listOf("شهرنو", "وزیر اکبرخان", "کارته سه")
 
 class MainActivity : ComponentActivity() {
@@ -423,6 +423,36 @@ private fun HomeScreen(
                         FilterChip(
                             selected = selectedCategory == cat, onClick = { onCategory(cat) },
                             label = { Text(cat, fontSize = 12.sp) }
+                        )
+                    }
+                }
+            }
+        }
+        item { Text("رستورانت‌ها (${restaurants.size})", fontWeight = FontWeight.Bold, color = Ink, fontSize = 19.sp) }
+        items(restaurants.filter {
+            (selectedArea == "همه مناطق" || it.area.contains(selectedArea)) &&
+            (search.isBlank() || it.name.contains(search, true) || it.area.contains(search, true))
+        }, key = { "rest-" + it.id }) { rest ->
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                modifier = Modifier.fillMaxWidth().clickable { onSearch(rest.name) }
+            ) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        Modifier.size(56.dp).background(SoftOrange, RoundedCornerShape(14.dp)),
+                        contentAlignment = Alignment.Center
+                    ) { Text("🍽️", fontSize = 28.sp) }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(rest.name, fontWeight = FontWeight.Bold, color = Ink, fontSize = 15.sp)
+                        Text(rest.area, color = Orange, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        if (rest.description.isNotBlank())
+                            Text(rest.description, color = Color.Gray, fontSize = 11.sp)
+                        Text(
+                            if (rest.open) "باز است" else "به‌زودی فعال می‌شود",
+                            color = if (rest.open) Color(0xFF1B8A4B) else Red,
+                            fontSize = 11.sp, fontWeight = FontWeight.Bold
                         )
                     }
                 }
